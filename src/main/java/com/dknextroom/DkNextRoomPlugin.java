@@ -11,7 +11,7 @@ import net.runelite.client.ui.overlay.OverlayManager;
 
 @PluginDescriptor(
 	name = "DK Next Room",
-	description = "Shows which Dagannoth Kings room to pick next, alternating Standard and Slayer",
+	description = "For using both Dagannoth Kings instances on one account.",
 	tags = {"dagannoth", "kings", "dks", "slayer", "boss", "ladder", "waterbirth"}
 )
 public class DkNextRoomPlugin extends Plugin

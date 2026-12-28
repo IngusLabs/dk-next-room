@@ -1,6 +1,6 @@
 # DK Next Room
 
-If you alternate between the Standard and Slayer rooms at Dagannoth Kings, this plugin shows which one to pick next.
+For using both Dagannoth Kings instances on one account.
 
 Click Standard on the Kings' ladder and a small label says "Next Slayer". Click Slayer and it says "Next Standard". Nothing shows until your first pick. Choosing Private, hopping worlds, logging out or turning the plugin off clears it.
 
