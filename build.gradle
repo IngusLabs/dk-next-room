@@ -1,0 +1,61 @@
+plugins {
+	id 'java'
+}
+
+group = 'com.dknextroom'
+version = '1.0.0'
+
+repositories {
+	maven {
+		url = 'https://repo.runelite.net'
+		content {
+			includeGroupByRegex('net\\.runelite.*')
+		}
+	}
+	mavenCentral()
+}
+
+def runeLiteVersion = 'latest.release'
+
+dependencies {
+	compileOnly group: 'net.runelite', name: 'client', version: runeLiteVersion
+
+	testImplementation group: 'net.runelite', name: 'client', version: runeLiteVersion
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release.set(11)
+}
+
+// The checks are a plain main class, so the JUnit-based test task has nothing to discover.
+tasks.named('test') {
+	enabled = false
+}
+
+tasks.register('roomChecks', JavaExec) {
+	group = 'verification'
+	description = 'Runs the menu, state and rendering checks.'
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'com.dknextroom.DkNextRoomChecks'
+	systemProperty 'java.awt.headless', 'true'
+}
+
+tasks.named('check') {
+	dependsOn 'roomChecks'
+}
+
+tasks.register('overlayPreview', JavaExec) {
+	group = 'verification'
+	description = 'Opens a window with both overlay states. Does not start the game client.'
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'com.dknextroom.OverlayPreview'
+}
+
+tasks.register('runClient', JavaExec) {
+	group = 'application'
+	description = 'Starts RuneLite with the plugin loaded.'
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'com.dknextroom.DkNextRoomPluginTest'
+	jvmArgs '-ea'
+}
